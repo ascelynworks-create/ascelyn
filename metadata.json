@@ -1,0 +1,6 @@
+{
+  "name": "ASCELYN — Digital Marketing & Creative Agency",
+  "description": "Multi-page creative digital marketing agency website for ASCELYN featuring 3D WebGL visuals, animated storytelling, Behance-style portfolio, and live Google Sheets and Google Maps integrations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-azure: #008CFF;
+  --color-azure-hover: #0070D6;
+  --color-violet: #7C3AED;
+  --color-violet-bright: #8B5CF6;
+  --color-obsidian: #080B12;
+  --color-navy: #0F1326;
+  --color-mist: #F2F5F8;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #080B12;
+    color: #FFFFFF;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: clip;
+    min-width: 320px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.text-ascelyn-gradient {
+  background: linear-gradient(120deg, #008CFF 0%, #4F6BFF 48%, #9333EA 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.bg-ascelyn-gradient {
+  background-image: linear-gradient(120deg, #008CFF 0%, #5B5BF0 52%, #7C3AED 100%);
+}
+
+.bg-ascelyn-gradient:hover {
+  background-image: linear-gradient(120deg, #0077DB 0%, #4D4CE0 52%, #6D28D9 100%);
+}
+
+/* Subtle architectural grid background helper */
+.bg-arch-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(139, 92, 246, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 140, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-arch-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(124, 58, 237, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 140, 255, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Subtle animated ambient gradient */
+@keyframes azureAmbientShift {
+
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.48;
+  }
+
+  50% {
+    transform: translate3d(2%, -2%, 0) scale(1.06);
+    opacity: 0.7;
+  }
+}
+
+.animate-azure-ambient {
+  animation: azureAmbientShift 14s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-azure-ambient {
+    animation: none;
+  }
+}
